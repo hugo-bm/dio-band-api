@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Htto\Requests\UpdateSongRequest;
 use App\Htto\Requests\StoreSongRequest;
+use App\Support\AppLogger;
 
 class SongController extends Controller
 {
@@ -29,7 +30,7 @@ class SongController extends Controller
 
         $songs = $query->paginate($request->get('per_page', 10));
 
-        Log::info('Songs listed');
+        AppLogger::info('Songs listed');
 
         return response()->json($songs);
     }
@@ -49,7 +50,7 @@ class SongController extends Controller
             'band_id' => $band->id,
         ]);
 
-        Log::info('Song created', [
+        AppLogger::info('Song created', [
             'song_id' => $song->id,
             'band_id' => $band->id
         ]);
@@ -67,7 +68,7 @@ class SongController extends Controller
     {
         $song = Song::with('band')->findOrFail($id);
 
-        Log::info('Song viewed', ['song_id' => $id]);
+        AppLogger::info('Song viewed', ['song_id' => $id]);
 
         return response()->json($song);
     }
@@ -90,7 +91,7 @@ class SongController extends Controller
             'band_id' => $band->id,
         ]);
 
-        Log::info('Song updated', ['song_id' => $id]);
+        AppLogger::info('Song updated', ['song_id' => $id]);
 
         return response()->json($song);
     }
@@ -105,7 +106,7 @@ class SongController extends Controller
     {
         ong::findOrFail($id)->delete();
 
-        Log::warning('Song deleted', ['song_id' => $id]);
+        AppLogger::warning('Song deleted', ['song_id' => $id]);
 
         return response()->json(['message' => 'Deleted']);
     }

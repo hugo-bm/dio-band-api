@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Htto\Requests\StoreBandRequest;
 use App\Htto\Requests\UpdateBandRequest;
+use App\Support\AppLogger;
 
 class BandController extends Controller
 {
@@ -21,7 +22,7 @@ class BandController extends Controller
 
         $bands = Band::paginate($perPage);
 
-        Log::info('Bands listed', ['per_page' => $perPage]);
+        AppLogger::info('Bands listed', ['per_page' => $perPage]);
 
         return response()->json($bands);
     }
@@ -36,7 +37,7 @@ class BandController extends Controller
     {
         $band = Band::create($request->validated());
 
-        Log::info('Band created', ['band_id' => $band->id]);
+        AppLogger::info('Band created', ['band_id' => $band->id]);
 
         return response()->json($band, 201);
     }
@@ -51,7 +52,7 @@ class BandController extends Controller
     {
         $band = Band::with('songs')->findOrFail($id);
 
-        Log::info('Band viewed', ['band_id' => $id]);
+        AppLogger::info('Band viewed', ['band_id' => $id]);
 
         return response()->json($band);
     }
@@ -68,7 +69,7 @@ class BandController extends Controller
         $band = Band::findOrFail($id);
         $band->update($request->validated());
 
-        Log::info('Band updated', ['band_id' => $id]);
+        AppLogger::info('Band updated', ['band_id' => $id]);
 
         return response()->json($band);
     }
@@ -84,7 +85,7 @@ class BandController extends Controller
         $band = Band::findOrFail($id);
         $band->delete();
 
-        Log::warning('Band deleted', ['band_id' => $id]);
+        AppLogger::warning('Band deleted', ['band_id' => $id]);
 
         return response()->json(['message' => 'Deleted']);
     }
