@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Htto\Requests\UpdateSongRequest;
+use App\Htto\Requests\StoreSongRequest;
 
 class SongController extends Controller
 {
@@ -77,7 +79,7 @@ class SongController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(StoreSongRequest $request, $id)
+    public function update(UpdateSongRequest $request, $id)
     {
         $song = Song::findOrFail($id);
 

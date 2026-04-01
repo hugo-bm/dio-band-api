@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Htto\Requests\StoreBandRequest;
+use App\Htto\Requests\UpdateBandRequest;
 
 class BandController extends Controller
 {
@@ -61,7 +63,7 @@ class BandController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(StoreBandRequest $request, $id)
+    public function update(UpdateBandRequest $request, $id)
     {
         $band = Band::findOrFail($id);
         $band->update($request->validated());
