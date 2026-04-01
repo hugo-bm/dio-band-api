@@ -10,11 +10,26 @@ class SongController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        //
+        $query = Song::with('band');
+
+        if ($request->get('popular')) {
+            $query->popular();
+        }
+
+        if ($request->get('genre')) {
+            $query->byGenre($request->genre);
+        }
+
+        $songs = $query->paginate($request->get('per_page', 10));
+
+        Log::info('Songs listed');
+
+        return response()->json($songs);
     }
 
     /**
@@ -23,9 +38,21 @@ class SongController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(StoreSongRequest $request)
     {
-        //
+        $band = Band::where('name', $request->band_name)->firstOrFail();
+
+        $song = Song::create([
+            ...$request->validated(),
+            'band_id' => $band->id,
+        ]);
+
+        Log::info('Song created', [
+            'song_id' => $song->id,
+            'band_id' => $band->id
+        ]);
+
+        return response()->json($song, 201);
     }
 
     /**
@@ -36,7 +63,11 @@ class SongController extends Controller
      */
     public function show($id)
     {
-        //
+        $song = Song::with('band')->findOrFail($id);
+
+        Log::info('Song viewed', ['song_id' => $id]);
+
+        return response()->json($song);
     }
 
     /**
@@ -46,9 +77,20 @@ class SongController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(StoreSongRequest $request, $id)
     {
-        //
+        $song = Song::findOrFail($id);
+
+        $band = Band::where('name', $request->band_name)->firstOrFail();
+
+        $song->update([
+            ...$request->validated(),
+            'band_id' => $band->id,
+        ]);
+
+        Log::info('Song updated', ['song_id' => $id]);
+
+        return response()->json($song);
     }
 
     /**
@@ -59,6 +101,10 @@ class SongController extends Controller
      */
     public function destroy($id)
     {
-        //
+        ong::findOrFail($id)->delete();
+
+        Log::warning('Song deleted', ['song_id' => $id]);
+
+        return response()->json(['message' => 'Deleted']);
     }
 }
