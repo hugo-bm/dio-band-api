@@ -8,24 +8,35 @@ use Illuminate\Http\Request;
 class BandController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resources (paginated).
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $perPage = $request->get('per_page', 10);
+
+        $bands = Band::paginate($perPage);
+
+        Log::info('Bands listed', ['per_page' => $perPage]);
+
+        return response()->json($bands);
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(StoreBandRequest $request)
     {
-        //
+        $band = Band::create($request->validated());
+
+        Log::info('Band created', ['band_id' => $band->id]);
+
+        return response()->json($band, 201);
     }
 
     /**
@@ -36,7 +47,11 @@ class BandController extends Controller
      */
     public function show($id)
     {
-        //
+        $band = Band::with('songs')->findOrFail($id);
+
+        Log::info('Band viewed', ['band_id' => $id]);
+
+        return response()->json($band);
     }
 
     /**
@@ -46,9 +61,14 @@ class BandController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(StoreBandRequest $request, $id)
     {
-        //
+        $band = Band::findOrFail($id);
+        $band->update($request->validated());
+
+        Log::info('Band updated', ['band_id' => $id]);
+
+        return response()->json($band);
     }
 
     /**
@@ -59,6 +79,11 @@ class BandController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $band = Band::findOrFail($id);
+        $band->delete();
+
+        Log::warning('Band deleted', ['band_id' => $id]);
+
+        return response()->json(['message' => 'Deleted']);
     }
 }
