@@ -43,8 +43,15 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        $this->reportable(function (Throwable $e) {
-            //
-        });
+        $this->reportable(function (\Throwable $e) {
+        Log::error('system.error', [
+            'message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+            'trace' => $e->getTraceAsString(),
+            'ip' => request()->ip(),
+            'url' => request()->fullUrl(),
+        ]);
+    });
     }
 }
