@@ -4,6 +4,9 @@ namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class Handler extends ExceptionHandler
 {
@@ -54,4 +57,38 @@ class Handler extends ExceptionHandler
         ]);
     });
     }
+
+    public function render($request, \Throwable $e)
+{
+    // Model not found (404)
+    if ($e instanceof ModelNotFoundException) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Resource not found'
+        ], 404);
+    }
+
+    // Validation error (422)
+    if ($e instanceof ValidationException) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Validation failed',
+            'errors' => $e->errors()
+        ], 422);
+    }
+
+    // HTTP exceptions (403, 401, etc)
+    if ($e instanceof HttpExceptionInterface) {
+        return response()->json([
+            'success' => false,
+            'message' => $e->getMessage() ?: 'HTTP error'
+        ], $e->getStatusCode());
+    }
+
+    // Generic error (500)
+    return response()->json([
+        'success' => false,
+        'message' => 'Internal server error'
+    ], 500);
+}
 }
