@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Htto\Requests\UpdateSongRequest;
-use App\Htto\Requests\StoreSongRequest;
+use App\Http\Requests\UpdateSongRequest;
+use App\Http\Requests\StoreSongRequest;
 use App\Support\AppLogger;
+use App\Models\Song;
+use App\Models\Band;
 
 class SongController extends Controller
 {
@@ -16,7 +18,7 @@ class SongController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $query = Song::with('band');
 
