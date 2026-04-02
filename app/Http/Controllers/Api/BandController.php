@@ -4,9 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Htto\Requests\StoreBandRequest;
-use App\Htto\Requests\UpdateBandRequest;
+use App\Http\Requests\StoreBandRequest;
+use App\Http\Requests\UpdateBandRequest;
 use App\Support\AppLogger;
+use App\Models\Band;
 
 class BandController extends Controller
 {
