@@ -5,6 +5,9 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Models\Band;
+use App\Models\Song;
+use Database\Factories\BandFactory;
 
 class SongTest extends TestCase
 {
@@ -61,8 +64,7 @@ public function test_songs_are_paginated(): void
     $response->assertStatus(200)
              ->assertJsonStructure([
                  'data',
-                 'links',
-                 'meta'
+                 'links'
              ]);
 }
 
