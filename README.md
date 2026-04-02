@@ -1,66 +1,256 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 API REST de Bandas e Músicas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> ⚡ **Este projeto é uma evolução do projeto "Projeto Laravel: construindo uma API do zero, na LiveCoding da DIO em 06/04".**
+> A proposta original foi expandida com foco em boas práticas de mercado, arquitetura limpa, testes automatizados, logging estruturado e preparação para ambientes de produção.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📋 Sobre o Projeto
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Esta API REST foi desenvolvida para gerenciamento de **bandas** e suas respectivas **músicas**, permitindo operações completas de consulta e cadastro com forte validação e rastreabilidade.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+A aplicação foi construída utilizando o ecossistema do Laravel, seguindo padrões modernos de desenvolvimento e organização de código.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🎯 Objetivos
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+* Fornecer uma API robusta e escalável
+* Garantir integridade dos dados com validação avançada
+* Implementar observabilidade através de logging estruturado
+* Assegurar qualidade com testes automatizados
+* Aplicar boas práticas reais utilizadas no mercado
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ⚙️ Tecnologias Utilizadas
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+* PHP >= 8.2
+* Laravel >= 9.5
+* MySQL (produção) / SQLite (testes)
+* PHPUnit (testes automatizados)
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## 🧱 Arquitetura e Boas Práticas
 
-## Contributing
+O projeto foi estruturado com separação clara de responsabilidades:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* **Controllers** → fluxo da aplicação
+* **Form Requests** → validação de dados
+* **Models** → regras de domínio e relacionamentos
+* **Handler** → tratamento centralizado de erros
+* **AppLogger** → logging padronizado
+* **Seeders & Factories** → dados para testes e ambiente local
 
-## Code of Conduct
+Padrões aplicados:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+* PSR-12
+* RESTful API design
+* Eloquent ORM (relacionamentos)
+* Paginação nativa do Laravel
+* Estrutura pronta para escalabilidade
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🔗 Modelagem
 
-## License
+### 🎸 Band
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Campo  | Tipo                   |
+| ------ | ---------------------- |
+| id     | integer                |
+| name   | string (único, máx 60) |
+| gender | string (máx 50)        |
+
+---
+
+### 🎵 Song
+
+| Campo        | Tipo             |
+| ------------ | ---------------- |
+| id           | integer          |
+| title        | string (máx 150) |
+| album        | string (máx 60)  |
+| gender       | string (máx 50)  |
+| track_number | integer (> 0)    |
+| release_date | date             |
+| duration     | integer (ms)     |
+| lyrics       | URL              |
+| popularity   | integer          |
+| band_id      | foreign key      |
+
+---
+
+## 🔌 Endpoints
+
+### 🎸 Bands
+
+| Método | Rota               | Descrição               |
+| ------ | ------------------ | ----------------------- |
+| GET    | /api/v1/bands      | Lista bandas (paginado) |
+| GET    | /api/v1/bands/{id} | Buscar banda            |
+| POST   | /api/v1/bands      | Criar banda             |
+
+---
+
+### 🎵 Songs
+
+| Método | Rota               | Descrição                |
+| ------ | ------------------ | ------------------------ |
+| GET    | /api/v1/songs      | Lista músicas (paginado) |
+| GET    | /api/v1/songs/{id} | Buscar música            |
+| POST   | /api/v1/songs      | Criar música             |
+
+---
+
+## 🔄 Associação entre entidades
+
+Ao criar uma música, a API recebe:
+
+```json
+{
+  "band_name": "Linkin Park"
+}
+```
+
+Internamente:
+
+* O sistema resolve o `band_id`
+* Mantém integridade relacional
+* Evita exposição de IDs ao cliente
+
+---
+
+## ✅ Validação
+
+* Implementada com **Form Requests**
+* Regras robustas (tipos, limites, existência)
+* Sanitização de dados (`prepareForValidation`)
+* Respostas padronizadas para erros (422)
+
+---
+
+## 📡 Logging
+
+* Logger centralizado via `AppLogger`
+* Eventos estruturados:
+
+```
+band created
+song listed
+system error
+```
+
+* Contexto automático:
+
+  * IP
+  * URL
+  * Método HTTP
+  * Usuário
+
+---
+
+## ⚠️ Tratamento de Erros
+
+Centralizado no `Handler`:
+
+| Código  | Resposta              |
+| ------- | --------------------- |
+| 404     | Resource not found    |
+| 422     | Validation failed     |
+| 403/401 | HTTP error            |
+| 500     | Internal server error |
+
+---
+
+## 🧪 Testes Automatizados
+
+* Feature Tests (API)
+* Testes de validação
+* Testes de erro (404, 422, 500)
+* Testes de paginação
+* Unit tests (accessors e scopes)
+
+
+---
+
+## 🌱 Seed de Dados
+
+* Bands pré-definidas (dados realistas)
+* Songs relacionadas corretamente
+* Suporte a factories para volume de dados
+
+---
+
+## 🚀 Como Executar o Projeto
+
+### 📦 Instalar dependências
+
+```bash
+composer install
+```
+
+---
+
+### ⚙️ Configurar ambiente
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+---
+
+### 🗄️ Rodar banco de dados
+
+```bash
+php artisan migrate --seed
+```
+
+---
+
+### ▶️ Rodar servidor
+
+```bash
+php artisan serve
+```
+
+---
+
+## 🧪 Rodar testes
+
+```bash
+php artisan test
+```
+
+---
+
+## 📊 Cobertura de testes
+
+```bash
+XDEBUG_MODE=coverage php artisan test --coverage
+```
+
+---
+
+## 📌 Diferenciais em relação ao projeto base da DIO
+
+Este projeto vai além da proposta original ao incluir:
+
+* Validação avançada com Form Requests
+* Logging estruturado e centralizado
+* Tratamento global de erros
+* Testes automatizados com cobertura relevante
+* Seeds com dados consistentes
+* Sanitização de dados
+* Arquitetura preparada para produção
+
+---
+
+## 📎 Próximos Passos
+
+* Autenticação (Laravel Sanctum)
+* API Resources
+* Filtros avançados
+* CI/CD
