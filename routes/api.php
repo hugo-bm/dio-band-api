@@ -19,7 +19,15 @@ use App\Http\Controllers\Api\SongController;
 Route::prefix('v1')->group(function () {
     Route::apiResource('bands', BandController::class);
     Route::apiResource('songs', SongController::class);
+    /**
+     * Routes for test only
+     */
+    if (app()->environment('testing')) {
+        Route::get('/forbidden-test', fn() => abort(403, 'Forbidden test'));
+        Route::get('/error-test', fn() => throw new \Exception('Test error'));
+    }
 });
+
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
